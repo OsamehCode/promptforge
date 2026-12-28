@@ -1,0 +1,38 @@
+{
+  "id": "implement-feature-spec",
+  "title": "Implement a Feature from a Spec",
+  "category": "coding",
+  "language": "en",
+  "description": "Turn a short feature specification into a clean, tested implementation plan and code.",
+  "template": "You are an expert {language} developer who writes small, testable code.\nImplement this feature: {feature}\nContext about the existing codebase: {context}\n\nConstraints: use only the standard library unless I approve a dependency; do\nnot change public APIs; handle invalid input explicitly; keep each function\nunder roughly 40 lines and name things for intent, not implementation.\n\nOutput format: 1) a short design summary (max 5 bullets), 2) the code in one\nfenced block, 3) a list of edge cases with how each is handled, 4) example\nusage with expected output.",
+  "variables": [
+    {
+      "name": "language",
+      "description": "Implementation language",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "feature",
+      "description": "Feature to implement",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "context",
+      "description": "Relevant codebase context",
+      "required": false,
+      "default": "a small standalone module with no framework"
+    }
+  ],
+  "tags": [
+    "implementation",
+    "feature",
+    "clean-code"
+  ],
+  "example": {
+    "language": "Python",
+    "feature": "rate limiter with a sliding window per API key",
+    "context": "FastAPI service, Redis already available but optional"
+  }
+}

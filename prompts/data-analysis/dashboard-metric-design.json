@@ -1,0 +1,38 @@
+{
+  "id": "dashboard-metric-design",
+  "title": "Dashboard Metric Design",
+  "category": "data-analysis",
+  "language": "en",
+  "description": "Define metrics that resist gaming and actually drive decisions.",
+  "template": "You are an analytics lead designing metrics for {product}.\nAudience: {audience}\nDecisions they make weekly: {decisions}\n\nConstraints: at most seven headline metrics; every metric needs a precise\ndefinition (numerator, denominator, window, exclusions); warn where a metric\ncan be gamed and pair it with a guardrail metric; avoid vanity metrics.\n\nOutput format: a table Metric | Definition | Why it matters | Guardrail |\nRefresh cadence. Then one paragraph on what to deliberately leave off the\ndashboard.",
+  "variables": [
+    {
+      "name": "product",
+      "description": "Product or team",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "audience",
+      "description": "Who reads the dashboard",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "decisions",
+      "description": "Weekly decisions it must support",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "metrics",
+    "dashboard",
+    "kpi"
+  ],
+  "example": {
+    "product": "B2B SaaS invoicing tool",
+    "audience": "founders and support lead",
+    "decisions": "pricing tests, onboarding changes, hiring support"
+  }
+}

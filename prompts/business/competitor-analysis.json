@@ -1,0 +1,38 @@
+{
+  "id": "competitor-analysis",
+  "title": "Competitor Analysis",
+  "category": "business",
+  "language": "en",
+  "description": "Compare competitors on positioning, pricing, and gaps you can exploit.",
+  "template": "You are a market analyst.\nOur product: {product}\nCompetitors to examine: {competitors}\nMarket: {market}\n\nConstraints: compare on the same criteria for everyone; separate verified\nfacts from inferences and label each; do not invent prices or user counts —\nwrite unknown where data is missing; end with gaps, not generic advice.\n\nOutput format: a comparison table (Competitor | Positioning | Pricing model |\nStrengths | Weaknesses), then sections Market gaps, Differentiation options\n(ranked by effort), and What to verify next.",
+  "variables": [
+    {
+      "name": "product",
+      "description": "Your product",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "competitors",
+      "description": "Competitor names",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "market",
+      "description": "Market/segment",
+      "required": false,
+      "default": "small businesses in our region"
+    }
+  ],
+  "tags": [
+    "market",
+    "competitors",
+    "strategy"
+  ],
+  "example": {
+    "product": "store-builder mini-app for social sellers",
+    "competitors": "three local shop builders",
+    "market": "small online sellers in Iran"
+  }
+}

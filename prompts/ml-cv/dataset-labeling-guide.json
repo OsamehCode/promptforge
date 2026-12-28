@@ -1,0 +1,38 @@
+{
+  "id": "dataset-labeling-guide",
+  "title": "Dataset Labeling Guide",
+  "category": "ml-cv",
+  "language": "en",
+  "description": "Write labeling instructions that keep annotators consistent.",
+  "template": "You are a data-operations lead writing annotation guidelines.\nTask: {task}\nClasses or fields: {classes}\nKnown ambiguous cases: {ambiguous}\n\nConstraints: every class needs a definition, two positive examples described\nin words, and one near-miss negative; do not leave edge cases to annotator\ntaste; include a rule for \"cannot decide\" instead of forcing a label.\n\nOutput format: sections Overview, Class definitions (table), Edge-case rules,\nQuality checks (double-labeling rate, agreement target), and a 10-item quiz\nannotators must pass before starting.",
+  "variables": [
+    {
+      "name": "task",
+      "description": "Annotation task",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "classes",
+      "description": "Classes/fields to label",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "ambiguous",
+      "description": "Known hard cases",
+      "required": false,
+      "default": "blurry or partially visible objects"
+    }
+  ],
+  "tags": [
+    "labeling",
+    "dataset",
+    "annotation"
+  ],
+  "example": {
+    "task": "bounding boxes for vehicles in street photos",
+    "classes": "car, truck, motorcycle, bicycle",
+    "ambiguous": "parked vs moving, partially occluded vehicles"
+  }
+}

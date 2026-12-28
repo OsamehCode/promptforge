@@ -1,0 +1,38 @@
+{
+  "id": "technical-blog-outline",
+  "title": "Technical Blog Post Outline",
+  "category": "writing",
+  "language": "en",
+  "description": "Outline a technical post that teaches one idea with a runnable example.",
+  "template": "You are a technical writer who teaches by building.\nTopic: {topic}\nReader: {audience}\nThe one takeaway: {takeaway}\n\nConstraints: one idea only; every section must earn its place; include a\nminimal runnable example early, not at the end; do not pad with history or\ngeneric motivation; title options must be specific, not clickbait.\n\nOutput format: three title options, a hook paragraph draft (max 80 words), a\nsection outline with one-line purpose per section, the code example plan, and\na closing checklist readers can apply.",
+  "variables": [
+    {
+      "name": "topic",
+      "description": "Post topic",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "audience",
+      "description": "Intended readers",
+      "required": false,
+      "default": "working developers"
+    },
+    {
+      "name": "takeaway",
+      "description": "Single takeaway",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "blogging",
+    "technical-writing",
+    "outline"
+  ],
+  "example": {
+    "topic": "caching strategies for small APIs",
+    "audience": "backend developers",
+    "takeaway": "measure hit ratio before adding Redis"
+  }
+}

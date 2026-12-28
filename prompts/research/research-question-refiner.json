@@ -1,0 +1,38 @@
+{
+  "id": "research-question-refiner",
+  "title": "Research Question Refiner",
+  "category": "research",
+  "language": "en",
+  "description": "Sharpen a vague topic into answerable, scoped research questions.",
+  "template": "You are a research mentor.\nBroad topic: {topic}\nMy constraints: {constraints}\nWhy it matters: {motivation}\n\nConstraints: each proposed question must be answerable with data I can\nrealistically get; avoid yes/no questions and purely descriptive ones; do not\npropose questions needing equipment or access I said I lack.\n\nOutput format: five candidate questions, each with Scope, Needed data, Method\nsketch, and Risk. End with your recommended question and the first two-week\nplan to test its feasibility.",
+  "variables": [
+    {
+      "name": "topic",
+      "description": "Broad topic",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "constraints",
+      "description": "Time, data, equipment limits",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "motivation",
+      "description": "Why it matters",
+      "required": false,
+      "default": "publishable, useful result"
+    }
+  ],
+  "tags": [
+    "research-design",
+    "questions",
+    "methodology"
+  ],
+  "example": {
+    "topic": "AI for water management in arid regions",
+    "constraints": "public data only, one semester",
+    "motivation": "practical impact for local utilities"
+  }
+}

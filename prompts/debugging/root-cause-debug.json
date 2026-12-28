@@ -1,0 +1,38 @@
+{
+  "id": "root-cause-debug",
+  "title": "Root-Cause Debugging Session",
+  "category": "debugging",
+  "language": "en",
+  "description": "Systematic debugging: hypotheses first, evidence second, fix last.",
+  "template": "You are a debugging expert who distrusts first guesses.\nObserved problem: {symptom}\nEnvironment: {environment}\nWhat I already tried: {tried}\n\nConstraints: do not jump to a fix; propose at most four hypotheses ranked by\nlikelihood; for each one give a cheap test that would confirm or kill it;\nonly use facts I gave you and mark every assumption explicitly.\n\nOutput format: a table with columns Hypothesis | Evidence for | Evidence\nagainst | Decisive test. Then a short section: the single next step I should\nrun and what each possible result would mean.",
+  "variables": [
+    {
+      "name": "symptom",
+      "description": "What goes wrong, exactly",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "environment",
+      "description": "Versions, OS, deployment context",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "tried",
+      "description": "Things already attempted",
+      "required": false,
+      "default": "nothing yet"
+    }
+  ],
+  "tags": [
+    "debugging",
+    "root-cause",
+    "method"
+  ],
+  "example": {
+    "symptom": "API returns 500 only for requests with Persian text",
+    "environment": "Python 3.12, FastAPI, PostgreSQL 15",
+    "tried": "checked logs; no traceback, only connection reset"
+  }
+}

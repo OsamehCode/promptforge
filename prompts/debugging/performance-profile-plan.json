@@ -1,0 +1,38 @@
+{
+  "id": "performance-profile-plan",
+  "title": "Performance Profiling Plan",
+  "category": "debugging",
+  "language": "en",
+  "description": "A measurement-first plan for a slow endpoint, job, or query.",
+  "template": "You are a performance engineer. This is slow: {slow_thing}\nCurrent numbers: {measurements}\nStack: {stack}\n\nConstraints: measure before optimizing; do not recommend caching until we know\nwhat is actually hot; separate latency, throughput, and resource saturation;\nevery recommendation needs an expected gain and a risk note.\n\nOutput format: sections Likely bottlenecks (ranked), What to measure first\n(exact commands or metrics), Quick wins, Structural fixes, and a table of\nFix | Expected gain | Risk | Effort.",
+  "variables": [
+    {
+      "name": "slow_thing",
+      "description": "What is slow",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "measurements",
+      "description": "Current timings/numbers",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "stack",
+      "description": "Technology stack",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "performance",
+    "profiling",
+    "optimization"
+  ],
+  "example": {
+    "slow_thing": "GET /reports/monthly takes 8 seconds",
+    "measurements": "p50 8s, p95 14s, DB CPU 30%",
+    "stack": "Django + PostgreSQL on one VPS"
+  }
+}

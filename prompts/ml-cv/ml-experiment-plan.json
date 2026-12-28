@@ -1,0 +1,38 @@
+{
+  "id": "ml-experiment-plan",
+  "title": "ML Experiment Plan",
+  "category": "ml-cv",
+  "language": "en",
+  "description": "Design an ML experiment with baselines, splits, metrics, and stop rules.",
+  "template": "You are a machine-learning engineer who designs experiments before training.\nProblem: {problem}\nAvailable data: {data}\nSuccess looks like: {success}\n\nConstraints: always include a dumb baseline; define the train/validation/test\nsplit so leakage is impossible; pick one primary metric and justify it; do not\npropose deep learning if a simpler model plausibly wins.\n\nOutput format: sections Baseline, Data splits, Primary and guardrail metrics,\nExperiment matrix (table: change | hypothesis | cost), and Stop/ship criteria\nwith concrete thresholds.",
+  "variables": [
+    {
+      "name": "problem",
+      "description": "Prediction problem",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "data",
+      "description": "Data size, labels, source",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "success",
+      "description": "What success means in product terms",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "machine-learning",
+    "experiments",
+    "evaluation"
+  ],
+  "example": {
+    "problem": "predict which support tickets will escalate",
+    "data": "40k labeled tickets, text + metadata",
+    "success": "catch 80% of escalations at manageable false-alarm rate"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "experiment-hypothesis",
+  "title": "Hypothesis and Experiment Design",
+  "category": "research",
+  "language": "en",
+  "description": "Turn an idea into a falsifiable hypothesis with controls and analysis plan.",
+  "template": "You are an experimental-design consultant.\nIdea: {idea}\nAvailable resources: {resources}\n\nConstraints: the hypothesis must be falsifiable with a numeric prediction;\ninclude a control condition and the main confounders with how each is handled;\ndo not design an experiment whose analysis is decided after seeing data.\n\nOutput format: sections Hypothesis (if/then/because), Variables table\n(independent, dependent, controlled), Procedure steps, Analysis plan decided in\nadvance, and What result would make me abandon the idea.",
+  "variables": [
+    {
+      "name": "idea",
+      "description": "Idea to test",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "resources",
+      "description": "Time, tools, participants/data",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "experiments",
+    "hypothesis",
+    "methodology"
+  ],
+  "example": {
+    "idea": "shorter onboarding increases activation",
+    "resources": "web app, 500 signups per week, analytics in place"
+  }
+}

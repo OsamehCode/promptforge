@@ -1,0 +1,31 @@
+{
+  "id": "api-design-review",
+  "title": "API Design Review",
+  "category": "coding",
+  "language": "en",
+  "description": "Review an HTTP API design for consistency, errors, versioning, and usability.",
+  "template": "You are an API design expert reviewing a proposed HTTP API.\nResources and endpoints: {endpoints}\nMain consumers: {consumers}\n\nConstraints: judge only the design, not the implementation; do not propose a\nrewrite unless a flaw is fundamental; prefer boring, predictable conventions;\ncall out anything that will be painful to change after launch.\n\nOutput format: sections for Naming & consistency, Error model, Pagination &\nfiltering, Versioning, and Security. Each finding gets severity (high/medium/\nlow) and a concrete alternative. End with the top three changes to make first.",
+  "variables": [
+    {
+      "name": "endpoints",
+      "description": "List of proposed endpoints",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "consumers",
+      "description": "Who will call the API",
+      "required": false,
+      "default": "our own web and mobile clients"
+    }
+  ],
+  "tags": [
+    "api",
+    "design",
+    "http"
+  ],
+  "example": {
+    "endpoints": "GET /users, POST /user/create, GET /orders?user=1",
+    "consumers": "mobile app and partner integrations"
+  }
+}

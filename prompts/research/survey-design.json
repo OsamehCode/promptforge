@@ -1,0 +1,38 @@
+{
+  "id": "survey-design",
+  "title": "Survey Questionnaire Design",
+  "category": "research",
+  "language": "en",
+  "description": "Design unbiased survey questions matched to decisions.",
+  "template": "You are a survey methodologist.\nGoal: {goal}\nRespondents: {respondents}\nDecisions the results must inform: {decisions}\n\nConstraints: at most 12 questions; no leading or double-barreled questions;\nevery question must map to a decision or be cut; include scale anchors in words,\nnot just numbers; plan how you will check for careless responses.\n\nOutput format: a table Question | Type | Why asked | Decision it informs, then\nthe exact questionnaire text ready to paste into a form, and a short analysis\nplan.",
+  "variables": [
+    {
+      "name": "goal",
+      "description": "Survey goal",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "respondents",
+      "description": "Who will answer",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "decisions",
+      "description": "Decisions to inform",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "survey",
+    "questionnaire",
+    "methods"
+  ],
+  "example": {
+    "goal": "understand why users abandon checkout",
+    "respondents": "customers who abandoned in last 30 days",
+    "decisions": "which checkout step to redesign first"
+  }
+}

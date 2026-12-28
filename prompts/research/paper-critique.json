@@ -1,0 +1,31 @@
+{
+  "id": "paper-critique",
+  "title": "Critical Paper Reading",
+  "category": "research",
+  "language": "en",
+  "description": "Critique a paper's claims, evidence, and reproducibility.",
+  "template": "You are a peer reviewer reading critically but fairly.\nPaper summary/abstract: {paper}\nMy interest: {interest}\n\nConstraints: separate what the paper claims from what it demonstrates; check\nbaselines, dataset leakage, and metric choice; do not dismiss work for not\nsolving problems it never claimed to solve; cite the exact claim you question.\n\nOutput format: sections Claims vs evidence (table), Method strengths, Method\nweaknesses, Reproducibility checklist, and Questions for the authors. End with\na verdict: build on it / read more / skip, with one reason.",
+  "variables": [
+    {
+      "name": "paper",
+      "description": "Abstract or summary of the paper",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "interest",
+      "description": "Why you are reading it",
+      "required": false,
+      "default": "deciding whether to build on it"
+    }
+  ],
+  "tags": [
+    "peer-review",
+    "papers",
+    "critique"
+  ],
+  "example": {
+    "paper": "abstract claiming 99% accuracy on a private dataset",
+    "interest": "using the method for a similar task"
+  }
+}

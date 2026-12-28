@@ -1,0 +1,31 @@
+{
+  "id": "training-instability-diagnosis",
+  "title": "Training Instability Diagnosis",
+  "category": "ml-cv",
+  "language": "en",
+  "description": "Diagnose loss spikes, NaNs, or plateaued training from logs and settings.",
+  "template": "You are a deep-learning engineer debugging training runs.\nSymptoms: {symptoms}\nSetup: {setup}\n\nConstraints: check data pipeline and label sanity before exotic optimizer\ntheories; propose one change at a time so cause stays identifiable; do not\nrecommend simply training longer; flag anything that suggests leakage or a bug\nrather than a hyperparameter issue.\n\nOutput format: ranked causes with the log signature each would produce, a\n30-minute diagnostic checklist in execution order, and a table of\nChange | Rationale | What improvement to expect.",
+  "variables": [
+    {
+      "name": "symptoms",
+      "description": "Loss curves, NaNs, plateaus",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "setup",
+      "description": "Model, optimizer, LR, batch, precision",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "training",
+    "deep-learning",
+    "debugging"
+  ],
+  "example": {
+    "symptoms": "loss spikes to NaN around epoch 3, twice",
+    "setup": "ResNet-style CNN, AdamW lr 3e-3, batch 64, mixed precision"
+  }
+}

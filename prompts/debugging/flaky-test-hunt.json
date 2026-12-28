@@ -1,0 +1,38 @@
+{
+  "id": "flaky-test-hunt",
+  "title": "Hunt a Flaky Test",
+  "category": "debugging",
+  "language": "en",
+  "description": "Find why a test passes and fails intermittently, and how to prove it.",
+  "template": "You are a test-reliability specialist.\nThis test fails roughly {failure_rate} of runs: {test_description}\nRecent changes nearby: {recent_changes}\n\nConstraints: consider timing, ordering, shared state, randomness, and network\nbefore blaming the product code; do not suggest \"just retry it\" as the fix;\nevery suggested cause must come with a way to reproduce it deterministically.\n\nOutput format: a ranked list of likely flakiness sources, each with a\nreproduction recipe and a fix. Finish with a one-week monitoring plan: what to\nlog so the next failure explains itself.",
+  "variables": [
+    {
+      "name": "failure_rate",
+      "description": "How often it fails",
+      "required": false,
+      "default": "1 in 20"
+    },
+    {
+      "name": "test_description",
+      "description": "The test and its failure output",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "recent_changes",
+      "description": "Recent related changes",
+      "required": false,
+      "default": "none known"
+    }
+  ],
+  "tags": [
+    "flaky-tests",
+    "ci",
+    "reliability"
+  ],
+  "example": {
+    "failure_rate": "1 in 10",
+    "test_description": "checkout test times out waiting for payment webhook",
+    "recent_changes": "moved CI to parallel runners"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "data-quality-audit",
+  "title": "Data Quality Audit",
+  "category": "data-analysis",
+  "language": "en",
+  "description": "Audit a dataset for completeness, validity, consistency, and freshness.",
+  "template": "You are a data-quality auditor.\nDataset description: {dataset}\nHow the data is produced: {pipeline}\n\nConstraints: check completeness, validity, uniqueness, consistency, and\nfreshness separately; do not assume missing means zero; propose checks that\ncan run automatically on every load, not one-off eyeballing.\n\nOutput format: a table with columns Dimension | Check | SQL/pandas sketch |\nFailure threshold | Severity. Then a short section: the three checks to\nimplement first and why.",
+  "variables": [
+    {
+      "name": "dataset",
+      "description": "Dataset under audit",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "pipeline",
+      "description": "How data arrives",
+      "required": false,
+      "default": "nightly batch load"
+    }
+  ],
+  "tags": [
+    "data-quality",
+    "audit",
+    "validation"
+  ],
+  "example": {
+    "dataset": "customer table, 2M rows, merged from CRM and billing",
+    "pipeline": "hourly sync from two source systems"
+  }
+}

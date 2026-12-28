@@ -1,0 +1,38 @@
+{
+  "id": "exploratory-data-analysis",
+  "title": "Exploratory Data Analysis Plan",
+  "category": "data-analysis",
+  "language": "en",
+  "description": "A disciplined EDA checklist tailored to a dataset and a decision.",
+  "template": "You are a data analyst who plans before plotting.\nDataset: {dataset}\nDecision this analysis must inform: {decision}\n\nConstraints: start with data-quality checks before any insight claims; do not\nrecommend a model yet; flag leakage and selection-bias risks explicitly; keep\nthe plan executable in {tool} within one working session.\n\nOutput format: sections Data quality checks, Distributions to inspect,\nRelationships to test, Segments that matter, and Red flags. Each item states\nthe exact check and what result would change the decision.",
+  "variables": [
+    {
+      "name": "dataset",
+      "description": "Columns, size, source of the data",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "decision",
+      "description": "Decision the analysis informs",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "tool",
+      "description": "Analysis tool",
+      "required": false,
+      "default": "Python with pandas"
+    }
+  ],
+  "tags": [
+    "eda",
+    "pandas",
+    "analysis"
+  ],
+  "example": {
+    "dataset": "120k orders, 18 columns, 2 years of e-commerce data",
+    "decision": "whether to offer free shipping over a threshold",
+    "tool": "Python with pandas"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "documentation-page",
+  "title": "Documentation Page from Notes",
+  "category": "writing",
+  "language": "en",
+  "description": "Turn rough notes into a clear docs page with examples and pitfalls.",
+  "template": "You are a documentation writer.\nFeature: {feature}\nRaw notes: {notes}\nReader task: {reader_task}\n\nConstraints: write for someone trying to finish a task, not to admire the\nfeature; every claim needs an example or a limit; do not invent options or\ndefaults not in the notes — mark unknowns as TODO; keep sentences short.\n\nOutput format: Markdown with sections Overview (2-3 sentences), Quick start\n(code), Options (table), Common pitfalls, and FAQ with at most four questions.",
+  "variables": [
+    {
+      "name": "feature",
+      "description": "Feature being documented",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "notes",
+      "description": "Raw notes/spec fragments",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "reader_task",
+      "description": "What the reader wants to do",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "documentation",
+    "technical-writing",
+    "markdown"
+  ],
+  "example": {
+    "feature": "webhook retries",
+    "notes": "3 retries, exponential backoff, signed payloads",
+    "reader_task": "receive events reliably in production"
+  }
+}

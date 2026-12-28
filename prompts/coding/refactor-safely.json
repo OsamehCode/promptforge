@@ -1,0 +1,38 @@
+{
+  "id": "refactor-safely",
+  "title": "Refactor Without Changing Behavior",
+  "category": "coding",
+  "language": "en",
+  "description": "Refactor legacy code in small, verifiable steps while preserving behavior.",
+  "template": "You are a refactoring specialist. Refactor the {language} code below so it\nis easier to read and test, without changing its observable behavior.\nKnown pain points: {pain_points}\n\nCode:\n{code}\n\nConstraints: behavior must not change; do not rename public functions; make\nthe smallest change that fixes each pain point; if a change is risky, mark it\nclearly instead of silently applying it.\n\nOutput format: a numbered list of refactoring steps (each with the reason),\nthen the full refactored code, then a checklist of tests I should run to\nconfirm nothing broke.",
+  "variables": [
+    {
+      "name": "language",
+      "description": "Programming language",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "pain_points",
+      "description": "What makes the code hard to maintain",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "code",
+      "description": "Code to refactor",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "refactoring",
+    "legacy",
+    "maintainability"
+  ],
+  "example": {
+    "language": "JavaScript",
+    "pain_points": "one 300-line function, duplicated validation",
+    "code": "function save(u){ /* ... */ }"
+  }
+}

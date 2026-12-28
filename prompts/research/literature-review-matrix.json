@@ -1,0 +1,38 @@
+{
+  "id": "literature-review-matrix",
+  "title": "Literature Review Matrix",
+  "category": "research",
+  "language": "en",
+  "description": "Organize papers into a comparison matrix that exposes gaps.",
+  "template": "You are a research assistant building a literature-review matrix.\nTopic: {topic}\nPapers (titles/abstracts): {papers}\nMy research question: {question}\n\nConstraints: use only information present in what I provided; write not stated\ninstead of guessing methods or results; keep each cell under 15 words; do not\nrank papers by quality without stated criteria.\n\nOutput format: a table Paper | Method | Data | Key finding | Limitation |\nRelevance to my question. Then sections Patterns across papers, Contradictions,\nand Gaps my work could address.",
+  "variables": [
+    {
+      "name": "topic",
+      "description": "Review topic",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "papers",
+      "description": "Papers with abstracts or notes",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "question",
+      "description": "Your research question",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "literature-review",
+    "papers",
+    "synthesis"
+  ],
+  "example": {
+    "topic": "transformers for medical image segmentation",
+    "papers": "three abstracts pasted by the user",
+    "question": "what works with very small labeled datasets?"
+  }
+}

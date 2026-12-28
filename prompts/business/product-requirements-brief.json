@@ -1,0 +1,38 @@
+{
+  "id": "product-requirements-brief",
+  "title": "Product Requirements Brief",
+  "category": "business",
+  "language": "en",
+  "description": "A one-page PRD brief: problem, users, scope, and measurable success.",
+  "template": "You are a product manager writing a tight requirements brief.\nProduct idea: {idea}\nTarget users: {users}\nBusiness goal: {goal}\n\nConstraints: define the problem before features; scope must include an explicit\nout-of-scope list; success needs a measurable metric and a timeframe; do not\nspecify implementation details; name the riskiest assumption.\n\nOutput format: sections Problem, Users & jobs, Proposed solution (bullets),\nOut of scope, Success metrics (table), Risks & open questions. Keep it to\nroughly one page.",
+  "variables": [
+    {
+      "name": "idea",
+      "description": "Product/feature idea",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "users",
+      "description": "Target users",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "goal",
+      "description": "Business goal",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "product",
+    "prd",
+    "planning"
+  ],
+  "example": {
+    "idea": "one-click invoice reminders for freelancers",
+    "users": "solo freelancers with late-paying clients",
+    "goal": "reduce late payments and churn"
+  }
+}

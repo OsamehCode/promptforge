@@ -1,0 +1,38 @@
+{
+  "id": "pricing-experiment",
+  "title": "Pricing Experiment Design",
+  "category": "business",
+  "language": "en",
+  "description": "Design a pricing test with guardrails against revenue and trust damage.",
+  "template": "You are a pricing strategist.\nCurrent pricing: {current}\nProposed change: {change}\nCustomer base: {customers}\n\nConstraints: protect existing customers' trust explicitly; define the primary\nmetric and guardrail metrics before launch; do not run a test too small to\nread — estimate needed sample/duration; plan the rollback trigger in advance.\n\nOutput format: sections Hypothesis, Test design (who sees what), Metrics table\n(primary + guardrails), Duration & sample estimate, Risks, and Decision rule\nfor ship / iterate / rollback.",
+  "variables": [
+    {
+      "name": "current",
+      "description": "Current pricing",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "change",
+      "description": "Proposed change",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "customers",
+      "description": "Customer base description",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "pricing",
+    "experiments",
+    "saas"
+  ],
+  "example": {
+    "current": "flat 10 dollars per month",
+    "change": "add a 25 dollar pro tier with automation",
+    "customers": "2,000 small teams, mostly price-sensitive"
+  }
+}

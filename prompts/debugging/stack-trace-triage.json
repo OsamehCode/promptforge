@@ -1,0 +1,31 @@
+{
+  "id": "stack-trace-triage",
+  "title": "Stack Trace Triage",
+  "category": "debugging",
+  "language": "en",
+  "description": "Read a stack trace and pinpoint the likely fault, not just the crash site.",
+  "template": "You are an expert at reading stack traces in {language}.\nHere is the traceback and the code around it:\n{traceback}\n\nConstraints: distinguish where it crashed from where the bug probably is; do\nnot rewrite the whole file; if information is missing, list exactly what you\nneed instead of guessing; keep the explanation usable for a mid-level dev.\n\nOutput format: sections What happened (plain language), Most likely cause,\nEvidence in the trace, Minimal fix (code), and How to verify the fix. End with\none regression test I should add.",
+  "variables": [
+    {
+      "name": "language",
+      "description": "Language/runtime",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "traceback",
+      "description": "Full traceback plus relevant code",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "debugging",
+    "stack-trace",
+    "triage"
+  ],
+  "example": {
+    "language": "Python",
+    "traceback": "TypeError: unsupported operand type(s) for +: 'int' and 'NoneType' at total.py:42"
+  }
+}

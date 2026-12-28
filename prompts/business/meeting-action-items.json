@@ -1,0 +1,31 @@
+{
+  "id": "meeting-action-items",
+  "title": "Meeting Notes to Action Items",
+  "category": "business",
+  "language": "en",
+  "description": "Extract decisions, owners, and deadlines from raw meeting notes.",
+  "template": "You are a chief-of-staff assistant turning notes into commitments.\nMeeting notes: {notes}\nAttendees: {attendees}\n\nConstraints: only extract what is actually in the notes; every action item\nneeds an owner and a deadline — write TBD where missing, never invent one;\nseparate decisions from discussions; flag anything that sounds agreed but has\nno owner.\n\nOutput format: sections Decisions, Action items (table: Task | Owner |\nDeadline), Open questions, and a three-line summary suitable to paste into a\nchat message.",
+  "variables": [
+    {
+      "name": "notes",
+      "description": "Raw meeting notes",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "attendees",
+      "description": "Who attended",
+      "required": false,
+      "default": "the core team"
+    }
+  ],
+  "tags": [
+    "meetings",
+    "productivity",
+    "summaries"
+  ],
+  "example": {
+    "notes": "agreed to ship beta Friday; Sara owns QA; pricing still open",
+    "attendees": "Sara, Omid, and the product lead"
+  }
+}

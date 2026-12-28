@@ -1,0 +1,38 @@
+{
+  "id": "release-notes",
+  "title": "Release Notes from a Changelog",
+  "category": "writing",
+  "language": "en",
+  "description": "Convert raw commits/changes into user-facing release notes.",
+  "template": "You are a product writer drafting release notes for version {version}.\nRaw changes: {changes}\nAudience: {audience}\n\nConstraints: group by user impact, not by internal component; do not mention\nrefactors users cannot see; flag breaking changes loudly with migration steps;\nnever promise dates for future work.\n\nOutput format: a one-paragraph summary, sections New, Improved, Fixed, and\nBreaking changes (omit empty sections), each item one line starting with a\nverb. End with upgrade instructions if anything is required.",
+  "variables": [
+    {
+      "name": "version",
+      "description": "Release version",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "changes",
+      "description": "Raw change list/commits",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "audience",
+      "description": "Who reads the notes",
+      "required": false,
+      "default": "existing users"
+    }
+  ],
+  "tags": [
+    "release-notes",
+    "changelog",
+    "product"
+  ],
+  "example": {
+    "version": "1.4.0",
+    "changes": "feat: CSV export; fix: timezone bug; chore: bump deps",
+    "audience": "small business owners using the app"
+  }
+}

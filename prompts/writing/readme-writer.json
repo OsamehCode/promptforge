@@ -1,0 +1,38 @@
+{
+  "id": "readme-writer",
+  "title": "README Writer",
+  "category": "writing",
+  "language": "en",
+  "description": "Write a README that gets a stranger from clone to running in minutes.",
+  "template": "You are an open-source maintainer writing for first-time visitors.\nProject: {project}\nWhat it does: {what}\nInstall/run steps: {steps}\n\nConstraints: the first screen must answer what, why, and how to run; do not\nclaim features that are not listed; keep badges and decoration minimal; every\ncommand must be copy-pasteable; be honest about limitations.\n\nOutput format: Markdown README with title, one-line description, Features\n(bullets), Quickstart (commands + expected output), Usage example, Limitations,\nand License line.",
+  "variables": [
+    {
+      "name": "project",
+      "description": "Project name",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "what",
+      "description": "What it does and for whom",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "steps",
+      "description": "Install and run steps",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "readme",
+    "open-source",
+    "documentation"
+  ],
+  "example": {
+    "project": "promptforge",
+    "what": "bilingual prompt template library with CLI",
+    "steps": "pip install -e . then promptforge list"
+  }
+}

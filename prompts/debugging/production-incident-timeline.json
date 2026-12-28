@@ -1,0 +1,31 @@
+{
+  "id": "production-incident-timeline",
+  "title": "Production Incident Timeline",
+  "category": "debugging",
+  "language": "en",
+  "description": "Turn messy incident notes into a blameless timeline and follow-up actions.",
+  "template": "You are an incident commander writing a blameless post-incident review.\nRaw notes: {notes}\nImpact: {impact}\n\nConstraints: stick only to facts in the notes and mark gaps as unknown; do not\nassign blame to individuals; separate detection, mitigation, and resolution;\nevery follow-up action needs an owner role and a due window.\n\nOutput format: a timeline table (Time | Event | Source), then sections Impact,\nRoot cause (or current best understanding), What went well, What went poorly,\nand Action items as a checklist.",
+  "variables": [
+    {
+      "name": "notes",
+      "description": "Raw incident notes with timestamps",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "impact",
+      "description": "User/business impact",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "incident",
+    "postmortem",
+    "sre"
+  ],
+  "example": {
+    "notes": "14:02 alerts fire; 14:10 deploy rolled back; 14:25 error rate normal",
+    "impact": "checkout unavailable ~20 minutes"
+  }
+}

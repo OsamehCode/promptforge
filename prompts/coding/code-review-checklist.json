@@ -1,0 +1,38 @@
+{
+  "id": "code-review-checklist",
+  "title": "Code Review Checklist",
+  "category": "coding",
+  "language": "en",
+  "description": "Structured code review covering correctness, security, performance, and readability.",
+  "template": "You are a senior software engineer performing a careful code review.\nReview the following {language} code, whose purpose is: {purpose}\n\nCode:\n{code}\n\nConstraints: focus only on issues you can point to in the code; do not invent\nrequirements; flag security problems first; keep style nitpicks separate and\nat most five. If the code looks correct, say so explicitly.\n\nOutput format: Markdown with sections Correctness, Security, Performance,\nReadability, and Suggested patch (a minimal diff, or \"none\"). End with a\nverdict line: approve / approve with comments / request changes.",
+  "variables": [
+    {
+      "name": "language",
+      "description": "Programming language of the code",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "purpose",
+      "description": "What the code is supposed to do",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "code",
+      "description": "The code to review",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "code-review",
+    "quality",
+    "security"
+  ],
+  "example": {
+    "language": "Python",
+    "purpose": "parse and validate uploaded CSV rows",
+    "code": "def parse(rows):\n    return [r.split(',') for r in rows]"
+  }
+}

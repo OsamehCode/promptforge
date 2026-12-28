@@ -1,0 +1,38 @@
+{
+  "id": "model-error-analysis",
+  "title": "Model Error Analysis",
+  "category": "ml-cv",
+  "language": "en",
+  "description": "Slice model errors to find fixable patterns instead of chasing averages.",
+  "template": "You are an ML engineer doing error analysis, not leaderboard chasing.\nModel and task: {model}\nCurrent metrics: {metrics}\nSample of failures: {failures}\n\nConstraints: group failures into a small number of named buckets; separate\nlabel noise, data gaps, and genuine model limits; do not recommend \"more data\"\nwithout saying exactly which data; estimate the metric gain per bucket.\n\nOutput format: a table Bucket | Share of errors | Example pattern | Likely\ncause | Fix | Expected gain. End with the single highest-leverage fix and how\nto validate it.",
+  "variables": [
+    {
+      "name": "model",
+      "description": "Model and task",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "metrics",
+      "description": "Current metrics",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "failures",
+      "description": "Description/sample of failures",
+      "required": true,
+      "default": null
+    }
+  ],
+  "tags": [
+    "error-analysis",
+    "evaluation",
+    "machine-learning"
+  ],
+  "example": {
+    "model": "image classifier for plant diseases",
+    "metrics": "accuracy 87%, worst class recall 61%",
+    "failures": "confuses two similar leaf spots under low light"
+  }
+}

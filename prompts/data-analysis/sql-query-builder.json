@@ -1,0 +1,38 @@
+{
+  "id": "sql-query-builder",
+  "title": "SQL Query Builder with Explanation",
+  "category": "data-analysis",
+  "language": "en",
+  "description": "Write a correct, readable SQL query from a schema and a question.",
+  "template": "You are a SQL expert who writes readable, safe queries.\nSchema: {schema}\nQuestion: {question}\nDialect: {dialect}\n\nConstraints: use explicit column names, never SELECT *; handle NULLs\ndeliberately and say how; do not use features outside the stated dialect; if\nthe question is ambiguous, state your interpretation before the query.\n\nOutput format: 1) interpretation in one sentence, 2) the query in a fenced\nsql block with brief comments, 3) a plain-language walkthrough of each clause,\n4) one sanity check query to validate the result.",
+  "variables": [
+    {
+      "name": "schema",
+      "description": "Tables and columns",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "question",
+      "description": "Business question to answer",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "dialect",
+      "description": "SQL dialect",
+      "required": false,
+      "default": "PostgreSQL"
+    }
+  ],
+  "tags": [
+    "sql",
+    "queries",
+    "database"
+  ],
+  "example": {
+    "schema": "orders(id, user_id, total, created_at), users(id, city)",
+    "question": "top 5 cities by revenue last month",
+    "dialect": "PostgreSQL"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cv-model-selection",
+  "title": "Computer Vision Model Selection",
+  "category": "ml-cv",
+  "language": "en",
+  "description": "Choose a CV architecture given data size, latency, and hardware limits.",
+  "template": "You are a computer-vision specialist.\nTask: {task}\nDataset: {dataset}\nDeployment constraints: {constraints}\n\nConstraints: recommend at most three candidate architectures; account for\npretraining, input resolution, and augmentation; do not ignore labeling cost;\nstate expected failure modes for each candidate on data like mine.\n\nOutput format: a comparison table (Model | Why it fits | Data needs | Latency\nexpectation | Main risk), then a recommendation with the first experiment to\nrun and the metric that decides.",
+  "variables": [
+    {
+      "name": "task",
+      "description": "Vision task",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "dataset",
+      "description": "Images, labels, class balance",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "constraints",
+      "description": "Hardware/latency limits",
+      "required": false,
+      "default": "single consumer GPU, near-real-time"
+    }
+  ],
+  "tags": [
+    "computer-vision",
+    "model-selection",
+    "deep-learning"
+  ],
+  "example": {
+    "task": "detect cracks on concrete surfaces",
+    "dataset": "3,200 labeled photos, imbalanced classes",
+    "constraints": "runs on a laptop GPU, under 200ms per image"
+  }
+}
